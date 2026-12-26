@@ -20,18 +20,13 @@ python manage.py runserver
 
 A aplicação ficará disponível em `http://127.0.0.1:8000/`.
 
-## Dados de demonstração
+## Dados iniciais
 
-Ao aplicar as migrações, o projeto cria seis veículos de demonstração e o usuário:
-
-- Usuário: `demo`
-- Senha: `demo123`
-
-Essas credenciais destinam-se apenas à demonstração local.
+Ao aplicar as migrações, o catálogo inicia vazio. Cadastre os veículos pela conta autenticada em **Cadastrar carro**.
 
 ## Capturas de tela
 
-![Catálogo com veículos de demonstração](docs/screenshots/catalogo.png)
+![Catálogo](docs/screenshots/catalogo.png)
 
 ![Detalhes do veículo e registro de interesse](docs/screenshots/detalhes-contato.png)
 
