@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load currency %}
+
+{% block title %}{{ object.brand }} {{ object.model }} | AG Multimarcas{% endblock %}
+
+{% block content %}
+<style>
+  .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+    gap: 28px;
+  }
+  .detail-photo, .detail-placeholder {
+    width: 100%;
+    min-height: 460px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .detail-placeholder {
+    display: grid;
+    place-items: center;
+    background: #e8eef6;
+    color: var(--muted);
+  }
+  .detail-info { padding: 8px 0; }
+  .detail-info h1 { margin: 0 0 8px; font-size: 38px; letter-spacing: -1.2px; }
+  .detail-price { color: #1d4ed8; font-size: 28px; font-weight: 800; margin: 18px 0 26px; }
+  .specs { border-top: 1px solid var(--border); }
+  .spec { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .spec span:first-child { color: var(--muted); }
+  .detail-bio { color: #475569; line-height: 1.65; margin-top: 24px; }
+  .status-badge { display:inline-block; margin-bottom:12px; padding:6px 10px; border-radius:999px; background:#dcfce7; color:#166534; font-size:13px; font-weight:700; }
+  .status-reserved { background:#fef3c7; color:#92400e; }
+  .status-sold { background:#fee2e2; color:#991b1b; }
+  .interest-card { grid-column:1 / -1; max-width:760px; background:white; border:1px solid var(--border); border-radius:16px; padding:24px; }
+  .interest-card h2 { margin-top:0; }
+  .interest-card form th { display:block; width:100%; text-align:left; padding:0 0 6px; }
+  .interest-card form td { display:block; width:100%; }
+  .contacts-card { grid-column:1 / -1; background:white; border:1px solid var(--border); border-radius:16px; padding:24px; }
+  .contacts-card ul { margin:0; padding-left:20px; }
+  @media (max-width: 800px) {
+    .detail-layout { grid-template-columns: 1fr; }
+    .detail-photo, .detail-placeholder { min-height: 280px; }
+  }
+</style>
+<div class="page">
+  <div class="detail-layout">
+    {% if object.photo %}
+      <img class="detail-photo" src="{{ object.photo.url }}" alt="{{ object.brand }} {{ object.model }}">
+    {% else %}
+      <div class="detail-placeholder">Foto não disponível</div>
+    {% endif %}
+    <section class="detail-info">
+      <h1>{{ object.brand }} {{ object.model }}</h1>
+      <span class="status-badge status-{{ object.status }}">{{ object.get_status_display }}</span>
+      <div class="detail-price">R$ {{ object.value|br_currency }}</div>
+      <div class="specs">
+        <div class="spec"><span>Ano de fabricação</span><strong>{{ object.factory_year }}</strong></div>
+        <div class="spec"><span>Ano do modelo</span><strong>{{ object.model_year }}</strong></div>
+      </div>
+      {% if object.bio %}<p class="detail-bio">{{ object.bio }}</p>{% endif %}
+      {% if user.is_authenticated and object.owner_id == user.id or user.is_staff or user.is_superuser %}
+        <div class="form-actions">
+          {% if not object.bio %}
+            <form method="post" action="{% url 'generate_car_bio' pk=object.pk %}" style="margin:0;">
+              {% csrf_token %}
+              <button type="submit" class="button secondary">Gerar descrição com IA</button>
+            </form>
+          {% endif %}
+          <a href="{% url 'car_update' pk=object.pk %}" class="button">Editar</a>
+          <a href="{% url 'car_delete' pk=object.pk %}" class="button danger">Excluir</a>
+        </div>
+      {% endif %}
+    </section>
+    <section class="interest-card">
+      <h2>Tenho interesse</h2>
+      <p>Informe seus dados para que a concessionária possa entrar em contato.</p>
+      <form method="post" action="{% url 'register_interest' pk=object.pk %}">
+        {% csrf_token %}
+        {{ contact_form.as_p }}
+        <button type="submit" class="button">Registrar interesse</button>
+      </form>
+    </section>
+    {% if user.is_authenticated and object.owner_id == user.id or user.is_staff or user.is_superuser %}
+      <section class="contacts-card">
+        <h2>Contatos interessados</h2>
+        {% if contacts %}
+          <ul>
+            {% for contact in contacts %}
+              <li><strong>{{ contact.name }}</strong> — {{ contact.phone }}{% if contact.email %} — {{ contact.email }}{% endif %}{% if contact.message %}<br>{{ contact.message }}{% endif %}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>Nenhum contato registrado.</p>
+        {% endif %}
+        <h3>Estado do anúncio</h3>
+        <form method="post" action="{% url 'update_car_status' pk=object.pk %}">
+          {% csrf_token %}
+          <select name="status">
+            {% for value, label in object.Status.choices %}
+              <option value="{{ value }}" {% if object.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="button" style="margin-top:12px;">Atualizar estado</button>
+        </form>
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

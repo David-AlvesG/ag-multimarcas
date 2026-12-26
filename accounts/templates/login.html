@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar | AG Multimarcas{% endblock %}
+
+{% block content %}
+<div class="page">
+  <section class="form-card" style="max-width: 520px;">
+    <h1>Entrar</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ login_form.as_table }}
+      <div class="form-actions">
+        <button type="submit" class="button">Entrar</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

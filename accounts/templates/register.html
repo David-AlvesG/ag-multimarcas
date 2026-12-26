@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Criar conta | AG Multimarcas{% endblock %}
+
+{% block content %}
+<style>
+  .auth-page {
+    min-height: calc(100vh - 158px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .auth-showcase {
+    background:
+      linear-gradient(145deg, rgba(11,23,42,.94), rgba(30,64,175,.82)),
+      radial-gradient(circle at 20% 20%, #60a5fa, transparent 34%);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 64px;
+  }
+
+  .auth-showcase div { max-width: 520px; }
+  .auth-showcase h2 { margin: 0 0 16px; font-size: clamp(38px, 5vw, 58px); line-height: 1; letter-spacing: -2px; }
+  .auth-showcase p { margin: 0; color: #dbeafe; font-size: 18px; line-height: 1.6; }
+
+  .auth-panel {
+    display: grid;
+    place-items: center;
+    padding: 48px 24px;
+  }
+
+  .register-card {
+    width: min(100%, 480px);
+  }
+
+  .register-card h1 {
+    margin: 0 0 8px;
+    font-size: 36px;
+    letter-spacing: -1.2px;
+  }
+
+  .register-subtitle { margin: 0 0 28px; color: var(--muted); }
+
+  .register-card form table {
+    border-spacing: 0 18px;
+  }
+
+  .register-card form th {
+    display: block;
+    width: 100%;
+    padding: 0 0 7px;
+    text-align: left;
+  }
+
+  .register-card form td {
+    display: block;
+    width: 100%;
+  }
+
+  .register-card .helptext {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .register-card .errorlist {
+    margin: 7px 0 0;
+  }
+
+  .register-card .form-actions {
+    flex-direction: column;
+  }
+
+  .register-card .form-actions .button {
+    width: 100%;
+  }
+
+  .register-card .login-link {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .register-card .login-link a {
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  @media (max-width: 850px) {
+    .auth-page { grid-template-columns: 1fr; }
+    .auth-showcase { min-height: 240px; padding: 40px 24px; }
+    .auth-showcase h2 { font-size: 40px; }
+  }
+</style>
+
+<section class="auth-page">
+  <aside class="auth-showcase">
+    <div>
+      <h2>Seu próximo carro começa aqui.</h2>
+      <p>Crie sua conta para acompanhar o estoque e publicar veículos na AG Multimarcas.</p>
+    </div>
+  </aside>
+
+  <div class="auth-panel">
+    <section class="register-card">
+      <h1>Criar conta</h1>
+      <p class="register-subtitle">Preencha os dados abaixo para começar.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ user_form.as_p }}
+        <div class="form-actions">
+          <button type="submit" class="button">Criar minha conta</button>
+        </div>
+      </form>
+      <p class="login-link">Já possui uma conta? <a href="{% url 'login' %}">Entrar</a></p>
+    </section>
+  </div>
+</section>
+{% endblock %}
