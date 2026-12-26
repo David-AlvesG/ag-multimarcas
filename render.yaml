@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ag-multimarcas
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+    startCommand: gunicorn app.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: DJANGO_DEBUG
+        value: false
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DATABASE_PATH
+        value: /opt/render/project/src/data/db.sqlite3
+      - key: DJANGO_ALLOWED_HOSTS
+        value: ag-multimarcas.onrender.com
+    disk:
+      name: ag-multimarcas-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
