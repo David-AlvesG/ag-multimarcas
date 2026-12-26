@@ -37,7 +37,9 @@ Essas credenciais destinam-se apenas à demonstração local.
 
 ## URL publicada
 
-Nenhuma URL publicada está configurada neste repositório ou no ambiente disponível para esta sessão. A aplicação precisa ser implantada em um provedor (por exemplo, Render, Railway ou similar) e a URL pública deve ser adicionada aqui após o deploy.
+Demo publicada no Render: https://ag-multimarcas.onrender.com
+
+O plano gratuito pode entrar em suspensão após períodos de inatividade e levar alguns segundos para responder ao primeiro acesso.
 
 ## Configuração
 
